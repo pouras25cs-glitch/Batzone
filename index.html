@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>BATSTORE | Buy Cricket Bats</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <h1>🏏 BATZONE</h1>
+
+  <input 
+    type="text" 
+    id="search" 
+    placeholder="Search bats..." 
+    onkeyup="searchBats()"
+  >
+
+  <button class="cart-btn" onclick="toggleCart()">
+    🛒 Cart (<span id="cart-count">0</span>)
+  </button>
+</header>
+
+<section class="products" id="product-list">
+  <!-- Products injected by JS -->
+</section>
+
+<!-- CART PANEL -->
+<div id="cart-panel" class="cart-panel">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h2>Your Cart</h2>
+    <button onclick="toggleCart()" style="background:red;color:white;border:none;padding:5px 8px;border-radius:4px;cursor:pointer;">
+      ✖
+    </button>
+  </div>
+  <div id="cart-items"></div>
+  <h3>Total: ₹<span id="total">0</span></h3>
+<button class="checkout" onclick="openCheckout()">Checkout</button>
+<!-- CHECKOUT MODAL -->
+<div id="checkout-modal" class="checkout-modal">
+  <div class="checkout-box">
+    <h2>Payment Details</h2>
+
+    <input type="text" id="phone" placeholder="Mobile Number">
+
+    <label>
+      <input type="radio" name="payment" value="card" checked onclick="showCard()"> Card
+    </label>
+    <label>
+      <input type="radio" name="payment" value="upi" onclick="showUpi()"> UPI
+    </label>
+
+    <div id="card-box">
+      <input type="text" placeholder="Card Number">
+      <input type="text" placeholder="Expiry Date">
+      <input type="text" placeholder="CVV">
+    </div>
+
+    <div id="upi-box" style="display:none;">
+      <input type="text" placeholder="UPI ID (example@upi)">
+    </div>
+
+    <button onclick="placeOrder()">Pay ₹<span id="pay-amount"></span></button>
+    <button onclick="closeCheckout()" class="close-btn">Cancel</button>
+  </div>
+</div>
+<button class="checkout" onclick="openCheckout()">
+  Checkout (Demo)
+</button>
+<!-- CHECKOUT MODAL -->
+<div id="checkoutModal" class="checkout-modal">
+  <div class="checkout-box">
+
+    <div class="checkout-header">
+      <h2>Checkout</h2>
+      <button onclick="closeCheckout()">✖</button>
+    </div>
+
+    <input type="text" id="mobile" placeholder="Mobile Number">
+
+    <textarea id="address" placeholder="Delivery Address"></textarea>
+
+    <h3>Payment Method</h3>
+
+    <label>
+      <input type="radio" name="payment" value="upi" checked>
+      UPI / PhonePe / GPay
+    </label>
+
+    <label>
+      <input type="radio" name="payment" value="card">
+      Debit / Credit Card
+    </label>
+
+    <label>
+      <input type="radio" name="payment" value="cod">
+      Cash on Delivery
+    </label>
+
+    <button class="pay-btn" onclick="placeOrder()">
+      Place Order
+    </button>
+
+  </div>
+</div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
